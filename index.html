@@ -7,9 +7,13 @@
 <meta name="claude:search" content="Aplicativo pessoal de emagrecimento em português. Uma aba monta o cardápio da semana e marca o que foi comido, guarda receitas próprias, tem perfis com senha e gera a lista de compras; a outra registra peso, calorias por dia e doses de Mounjaro, e compara o avanço desde o início da dieta e desde o início do tratamento. Verde-escuro com um prato como medidor. Também: diário alimentar, contador de calorias, controle de peso.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a13);--ink:light-dark(#14261c,#e9f3ea);--mut:light-dark(#52645a,#a3b8aa);--line:light-dark(#d5dfd6,#2b4135);--field:light-dark(#12402b,#14432e);--on:#f4fbe9;--lime:#d5ec86;--soft:light-dark(#eef5dc,#1a2e22);--red:light-dark(#c93420,#ff7a62);--btn:light-dark(#12402b,#d5ec86);--btnink:light-dark(#fff,#12301f)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#14261c;--mut:#52645a;--line:#d5dfd6;--field:#12402b;--on:#f4fbe9;--lime:#d5ec86;--soft:#eef5dc;--red:#c93420;--btn:#12402b;--btnink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a13;--ink:#e9f3ea;--mut:#a3b8aa;--line:#2b4135;--field:#14432e;--soft:#1a2e22;--red:#ff7a62;--btn:#d5ec86;--btnink:#12301f}}
+:root[data-theme=dark]{--bg:#0d1a13;--ink:#e9f3ea;--mut:#a3b8aa;--line:#2b4135;--field:#14432e;--soft:#1a2e22;--red:#ff7a62;--btn:#d5ec86;--btnink:#12301f}
 :root{--on2:#c9dccb;--esc:#12301f;--p1:#0a2b1c;--p2:#dfe7d3;--p3:#7fb02c;--p4:#12402b;--p5:#e6ecdc;--p6:#f7faf0}
-:root[data-tema=roxo]{--bg:light-dark(#fff,#150d1c);--ink:light-dark(#24142f,#f3eaf9);--mut:light-dark(#66546f,#b9a7c6);--line:light-dark(#ddd0e6,#41304f);--field:light-dark(#4c1d73,#47216b);--on:#fcf5ff;--lime:#e3c8ff;--soft:light-dark(#f4ebfb,#2a1a38);--btn:light-dark(#5b2488,#dcbcff);--btnink:light-dark(#fff,#2b0f42);--on2:#dccbe9;--esc:#2b0f42;--p1:#2d0e47;--p2:#e6d9f0;--p3:#9a4fd0;--p4:#4c1d73;--p5:#ece2f4;--p6:#fbf7fe}
+:root[data-tema=roxo]{--bg:#fff;--ink:#24142f;--mut:#66546f;--line:#ddd0e6;--field:#4c1d73;--on:#fcf5ff;--lime:#e3c8ff;--soft:#f4ebfb;--btn:#5b2488;--btnink:#fff;--on2:#dccbe9;--esc:#2b0f42;--p1:#2d0e47;--p2:#e6d9f0;--p3:#9a4fd0;--p4:#4c1d73;--p5:#ece2f4;--p6:#fbf7fe}
+@media(prefers-color-scheme:dark){:root[data-tema=roxo]:not([data-theme=light]){--bg:#150d1c;--ink:#f3eaf9;--mut:#b9a7c6;--line:#41304f;--field:#47216b;--soft:#2a1a38;--btn:#dcbcff;--btnink:#2b0f42}}
+:root[data-tema=roxo][data-theme=dark]{--bg:#150d1c;--ink:#f3eaf9;--mut:#b9a7c6;--line:#41304f;--field:#47216b;--soft:#2a1a38;--btn:#dcbcff;--btnink:#2b0f42}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
