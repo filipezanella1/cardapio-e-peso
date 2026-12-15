@@ -171,7 +171,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'local'}:n==='do
   escolhe()})();
 return eu})();
 </script>
-<script src="receitas.js?v=1"></script>
+<script src="receitas.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -281,12 +281,14 @@ const linha=x=>`<p class="mut">${n0(x.kcal)} kcal por porção${x.min?', '+x.min
 const host=u=>{try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?x.hostname.replace(/^www\./,''):''}catch(e){return ''}};
 const fonte=x=>x.url&&host(x.url)?`<p class="mut">Baseada em <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(host(x.url))}</a></p>`:x.ia?'<p class="mut">Sem página de origem confirmada</p>':'';
 const sa=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const evita=()=>sa(cfg().evitar||'').split(/[,;]+/).map(x=>x.trim().replace(/s$/,'')).filter(x=>x.length>1);
-const serve=x=>{const e=evita(),t=sa(x.n+' '+x.ing.map(g=>g.n).join(' '));return !e.some(p=>t.includes(p))};
+const LT=['leite desnatado','iogurte','queijo','ricota'],PX=['tilapia','sardinha','atum','salmao'],GL=['pao','macarrao','shoyu','aveia'],GR={leite:LT,lactose:LT,laticinio:LT,gluten:GL,trigo:GL,peixe:PX,'fruto do mar':['camarao',...PX],marisco:['camarao'],crustaceo:['camarao'],soja:['tofu','shoyu'],porco:['lombo'],'carne de porco':['lombo'],'carne vermelha':['patinho','carne moida','alcatra'],carne:['patinho','carne moida','alcatra','lombo'],gergelim:['gergelim','tahine'],galinha:['frango']};
+const sing=w=>w.replace(/(oes|aes)$/,'ao').replace(/ais$/,'al').replace(/eis$/,'el').replace(/([rz])es$/,'$1').replace(/ns$/,'m').replace(/([aeiou])s$/,'$1');
+const evita=()=>sa(cfg().evitar||'').split(/[,;.\n]+|\s+e\s+/).map(x=>x.trim().replace(/^sem\s+/,'').split(/\s+/).map(sing).join(' ')).filter(x=>x.length>1).flatMap(x=>GR[x]||[x]);
+const serve=x=>{const t=' '+sa(x.n+' | '+x.ing.map(g=>g.n).join(' | ')).split(/\s+/).map(sing).join(' ')+' ';return !evita().some(p=>t.includes(' '+p))};
 const cartao=x=>`<div class="card"><h3 style="margin:0">${esc(x.n)}</h3>${linha(x)}<div class="row"><button data-rec="${esc(x.id)}">Ver receita</button><button class="pri" data-por="${esc(x.id)}">Pôr no cardápio</button></div></div>`;
 const fora=n=>n?`<p class="mut" style="margin-top:14px">${n} ${n>1?'receitas ficaram':'receita ficou'} de fora por ter algo que você não usa.</p>`:'',avr='<p class="mut" style="margin:16px 0">Calorias aproximadas, somadas a partir dos ingredientes crus. Se tiver alergia, confira os ingredientes e os rótulos.</p>';
 function pedir(){if(!pronto)return toast('Aguarde: seus registros ainda não carregaram.');
-  tela(`<h2>Buscar receitas</h2><label style="margin-top:14px">Nome ou ingrediente<input id="rb" autocomplete="off" placeholder="Ex.: abóbora"></label><div id="rres"></div><div id="rini"><h3>Ou escolha a proteína</h3><div id="prs">${[...new Set(RECEITAS.map(x=>x.pr))].map(p=>`<button data-prot="${esc(p)}">${esc(p)}</button>`).join('')}</div></div><label style="margin-top:20px">Não usar (opcional)<input id="rv" value="${esc(cfg().evitar)}" maxlength="150" autocomplete="off" placeholder="Ex.: camarão, coentro"></label><p class="mut" style="margin-top:6px">As receitas com esses ingredientes não aparecem.</p>`);
+  tela(`<h2>Buscar receitas</h2><label style="margin-top:14px">Nome ou ingrediente<input id="rb" autocomplete="off" placeholder="Ex.: abóbora"></label><div id="rres"></div><div id="rini"><h3>Ou escolha a proteína</h3><div id="prs">${[...new Set(RECEITAS.map(x=>x.pr))].map(p=>`<button data-prot="${esc(p)}">${esc(p)}</button>`).join('')}</div></div><label style="margin-top:20px">Não usar (opcional)<input id="rv" value="${esc(cfg().evitar)}" maxlength="150" autocomplete="off" placeholder="Ex.: camarão, coentro"></label><p class="mut" style="margin-top:6px">As receitas com esses ingredientes não aparecem. Se for alergia, confira sempre a lista da receita.</p>`);
   const acha=()=>{const q=sa(val('rb')).trim().split(/\s+/).filter(Boolean),on=q.join('').length>1;$('rini').hidden=on;if(!on){$('rres').innerHTML='';return}const a=[...recs().filter(x=>!x.id.startsWith('b-')),...RECEITAS].filter(x=>{const t=sa(x.n+' '+(x.pr||'')+' '+x.ing.map(g=>g.n).join(' '));return q.every(w=>t.includes(w))}),l=a.filter(serve);$('rres').innerHTML=(l.map(cartao).join('')||'<p style="margin-top:14px">Nenhuma receita encontrada.</p>')+fora(a.length-l.length)+(l.length?avr:'')};
   $('rb').oninput=acha;$('rv').onchange=()=>{grava('config',{...cfg(),t:'config',evitar:val('rv').trim()});acha()}}
 function sugere(p){const v=$('rv')&&val('rv').trim();if(v!=null&&v!==(cfg().evitar||''))grava('config',{...cfg(),t:'config',evitar:v});const a=RECEITAS.filter(x=>x.pr===p),l=a.filter(serve);tela(`<h2>${esc(p)}</h2>${l.map(cartao).join('')||'<p style="margin-top:14px">Nenhuma receita serve com o que você não usa.</p>'}${fora(a.length-l.length)}${avr}<button id="vpr">Outra proteína</button>`)}
