@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cardápio e peso</title>
-<meta name="claude:search" content="Aplicativo pessoal de emagrecimento em português. Uma aba monta o cardápio da semana e marca o que foi comido, guarda receitas próprias e gera a lista de compras; a outra registra peso, calorias por dia e doses de Mounjaro, e compara o avanço desde o início da dieta e desde o início do tratamento. Verde-escuro com um prato como medidor. Também: diário alimentar, contador de calorias, controle de peso.">
+<meta name="claude:search" content="Aplicativo pessoal de emagrecimento em português. Uma aba monta o cardápio da semana e marca o que foi comido, guarda receitas próprias, tem perfis com senha e gera a lista de compras; a outra registra peso, calorias por dia e doses de Mounjaro, e compara o avanço desde o início da dieta e desde o início do tratamento. Verde-escuro com um prato como medidor. Também: diário alimentar, contador de calorias, controle de peso.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a13);--ink:light-dark(#14261c,#e9f3ea);--mut:light-dark(#52645a,#a3b8aa);--line:light-dark(#d5dfd6,#2b4135);--field:light-dark(#12402b,#14432e);--on:#f4fbe9;--lime:#d5ec86;--soft:light-dark(#eef5dc,#1a2e22);--red:light-dark(#c93420,#ff7a62);--btn:light-dark(#12402b,#d5ec86);--btnink:light-dark(#fff,#12301f)}
+:root{--on2:#c9dccb;--esc:#12301f;--p1:#0a2b1c;--p2:#dfe7d3;--p3:#7fb02c;--p4:#12402b;--p5:#e6ecdc;--p6:#f7faf0}
+:root[data-tema=roxo]{--bg:light-dark(#fff,#150d1c);--ink:light-dark(#24142f,#f3eaf9);--mut:light-dark(#66546f,#b9a7c6);--line:light-dark(#ddd0e6,#41304f);--field:light-dark(#4c1d73,#47216b);--on:#fcf5ff;--lime:#e3c8ff;--soft:light-dark(#f4ebfb,#2a1a38);--btn:light-dark(#5b2488,#dcbcff);--btnink:light-dark(#fff,#2b0f42);--on2:#dccbe9;--esc:#2b0f42;--p1:#2d0e47;--p2:#e6d9f0;--p3:#9a4fd0;--p4:#4c1d73;--p5:#ece2f4;--p6:#fbf7fe}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -26,15 +28,27 @@ input[type=checkbox]{width:26px;min-height:26px;height:26px;margin:0;accent-colo
 </head>
 <body>
 <style>
+html.fora{background:var(--field)}html.fora body>:not(#login){display:none!important}html:not(.fora) #login{display:none}
+#login{min-height:100vh;background:var(--field);color:var(--on);display:grid;place-items:center;padding:24px 16px}#login>div{width:min(440px,100%);display:grid;gap:18px}
+#login form{display:grid;gap:16px;background:var(--bg);color:var(--ink);border-radius:22px;padding:22px}#login h1{font-size:38px}#login .mut{color:inherit;opacity:.85}
+#login .pf{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;border-radius:20px;font-size:21px;text-align:left;background:#12402b;color:#f4fbe9;border:2px solid #d5ec86}#login .pf.roxo{background:#4c1d73;color:#fcf5ff;border-color:#e3c8ff}
+#login .pf i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#d5ec86;color:#12301f;flex:none}#login .pf.roxo i{background:#e3c8ff;color:#2b0f42}#login .pf span{overflow-wrap:anywhere}
+#login .lnk{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#login fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}#login legend{font-size:15px;font-weight:600;margin-bottom:4px}#login fieldset label{display:flex;align-items:center;gap:10px;min-height:48px;border-radius:12px;padding:0 14px;color:#fff;background:#12402b}#login fieldset label:last-child{background:#5b2488}#login fieldset input{width:22px;height:22px;min-height:0;margin:0;accent-color:#fff}
+</style>
+<div id="login"><div id="lg"></div></div>
+<script>document.documentElement.classList.add('fora')</script>
+<style>
 .top{background:var(--field);color:var(--on);padding-block:14px 26px}
-.top button{background:#ffffff1f;color:var(--on)}.top .mut{color:#c9dccb}
-.tabs{display:flex;gap:6px;margin-bottom:22px}.tabs button{flex:1}.tabs #bset{flex:none}.tabs [aria-selected=true],.top .pri{background:var(--lime);color:#12301f}
+.top button{background:#ffffff1f;color:var(--on)}.top .mut{color:var(--on2)}
+.tabs{display:flex;gap:6px;margin-bottom:22px}.tabs button{flex:1}.tabs #bset{flex:none}.tabs [aria-selected=true],.top .pri{background:var(--lime);color:var(--esc)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:20px;align-items:center}
 .hero svg{width:100%;display:block}.big{font-size:54px;font-weight:800;line-height:1;margin:10px 0 2px}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 138px;gap:10px}h1{font-size:28px}.big{font-size:42px}}
 #aviso{background:var(--soft);padding-block:12px}
 </style>
 <header class="top"><div class="in">
+<div class="row sp" style="margin-bottom:10px"><b id="quem"></b><button id="sair">Sair</button></div>
 <div class="tabs" role="tablist"><button id="tc" role="tab" aria-selected="true">Cardápio</button><button id="tp" role="tab" aria-selected="false">Progresso</button><button id="bset">Metas</button></div>
 <div id="hc" class="hero"><div><h1 id="hdia">Cardápio da semana</h1><p class="big" id="hk">0</p><p class="mut" id="hks">kcal consumidas</p></div><div id="prato"></div></div>
 <div id="hp" class="hero" hidden><div><h1>Seu peso</h1><p class="big" id="pw">–</p><p class="mut" id="pws"></p></div><div><button class="pri" id="bpeso" style="width:100%">Anotar peso</button></div></div>
@@ -82,11 +96,12 @@ main{padding-block:20px 90px}
 <section><h2>Calorias por dia</h2><p class="mut" id="ktxt" style="margin-bottom:14px"></p><div id="barras"></div><div id="eixo"></div></section>
 <section><div class="row sp" style="margin-bottom:10px"><h2>Doses de Mounjaro</h2><button id="bdose">Anotar dose</button></div><div id="doses"></div></section>
 <section><h2>Pesagens</h2><div id="pesos"></div><button id="csv" hidden style="margin-top:14px">Baixar histórico em CSV</button></section>
-<section><h2>Cópia de segurança</h2><p class="mut">Seus registros ficam só neste aparelho e neste navegador. Se você limpar os dados do navegador, eles se perdem. Baixe uma cópia de vez em quando e use-a também para levar tudo a outro aparelho.</p><div class="row" style="margin-top:14px"><button class="pri" id="bkp">Baixar cópia</button><button id="rst">Restaurar cópia</button><input type="file" id="arq" accept=".json,application/json" hidden></div></section>
+<section><h2>Cópia de segurança</h2><p class="mut">Seus registros ficam só neste aparelho e neste navegador, protegidos pela sua senha. Se você limpar os dados do navegador, eles se perdem. Baixe uma cópia de vez em quando e use-a também para levar tudo a outro aparelho. O arquivo da cópia não tem senha: guarde em lugar seguro.</p><div class="row" style="margin-top:14px"><button class="pri" id="bkp">Baixar cópia</button><button id="rst">Restaurar cópia</button><input type="file" id="arq" accept=".json,application/json" hidden></div></section>
+<section><h2>Conta</h2><div class="row"><button id="tsen">Trocar senha</button><button id="tcor">Trocar cor</button><button class="txt" id="exc" style="color:var(--red)">Excluir perfil</button></div></section>
 </main>
 
 <style>
-dialog{border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:88vh;overflow:auto}dialog::backdrop{background:#07140dbb}
+dialog{border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:88vh;overflow:auto}dialog::backdrop{background:#0b0910bb}
 dialog form{display:grid;gap:14px;margin:0}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
 .chk{display:flex;gap:12px;align-items:center;min-height:44px;font-size:17px}.err{color:var(--red);font-weight:600}.err:empty{display:none}
 #toast{position:fixed;left:12px;right:12px;bottom:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}#toast button{background:none;text-decoration:underline}
@@ -106,16 +121,50 @@ dialog form{display:grid;gap:14px;margin:0}.duo{display:grid;grid-template-colum
 <div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
 
 <script>
-// Versão para site: os registros ficam no localStorage deste navegador.
-{
-const K='cardapio-e-peso',ler=()=>JSON.parse(localStorage.getItem(K)||'{}'),ouv=[];
-const manda=()=>{const d=ler();ouv.forEach(f=>f({metadata:{fromCache:false},docs:Object.entries(d).map(([id,v])=>({id,data:()=>v}))}))};
-const muda=f=>{const d=ler();f(d);localStorage.setItem(K,JSON.stringify(d));manda()};
-const db={collection:()=>({onSnapshot:f=>{ouv.push(f);manda()},doc:id=>({set:async v=>muda(d=>{d[id]=v}),delete:async()=>muda(d=>{delete d[id]})})})};
-addEventListener('storage',e=>{if(e.key===K||e.key===null)manda()});
+// Perfis: cada um tem uma chave AES-GCM própria, guardada cifrada pela senha (PBKDF2). Sem a senha não há como ler nem recuperar os registros.
+const conta=(()=>{
+const K='cardapio-e-peso',KP=K+'-perfis',KS=K+'-sessao',S=globalThis.crypto?.subtle,N=600000,ht=document.documentElement,g=i=>document.getElementById(i),es=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const b64=u=>{let s='';new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s)},de=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),al=n=>crypto.getRandomValues(new Uint8Array(n)),kd=i=>K+'-d-'+i;
+const cif=async(k,u)=>{const iv=al(12);return{iv:b64(iv),c:b64(await S.encrypt({name:'AES-GCM',iv},k,u))}},dec=(k,o)=>S.decrypt({name:'AES-GCM',iv:de(o.iv)},k,de(o.c));
+const imp=r=>S.importKey('raw',r,'AES-GCM',false,['encrypt','decrypt']);
+const daSenha=async(s,sal,n)=>S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:n},await S.importKey('raw',new TextEncoder().encode(s.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const perfis=()=>{try{const a=JSON.parse(localStorage.getItem(KP)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}},salvaP=a=>localStorage.setItem(KP,JSON.stringify(a));
+const tranca=(s,raw)=>{const sal=al(16);return daSenha(s,sal,N).then(k=>cif(k,raw)).then(w=>({sal:b64(sal),n:N,w}))};
+const abreK=async(p,s)=>{try{return new Uint8Array(await dec(await daSenha(s,de(p.sal),p.n),p.w))}catch(e){return null}};
+const ler=async()=>{const t=localStorage.getItem(kd(eu.p.id));return t?JSON.parse(new TextDecoder().decode(await dec(eu.k,JSON.parse(t)))):{}};
+const escreve=async d=>localStorage.setItem(kd(eu.p.id),JSON.stringify(await cif(eu.k,new TextEncoder().encode(JSON.stringify(d)))));
+const trava=f=>navigator.locks?navigator.locks.request(K,f):f();
+let abriu;const ouv=[],eu={p:null,k:null,pronta:new Promise(r=>abriu=r)};
+const manda=d=>ouv.forEach(f=>f({metadata:{fromCache:false},docs:Object.entries(d).map(([id,v])=>({id,data:()=>v}))}));
+const muda=f=>trava(async()=>{const d=await ler();f(d);await escreve(d);manda(d)});
+const db={collection:()=>({onSnapshot:(f,er)=>{ouv.push(f);ler().then(manda,er)},doc:id=>({set:v=>muda(d=>{d[id]=v}),delete:()=>muda(d=>{delete d[id]})})})};
+addEventListener('storage',e=>{if(!eu.p)return;if(e.key===null||(e.key===KP&&!perfis().some(p=>p.id===eu.p.id)))eu.sair();else if(e.key===kd(eu.p.id)&&e.newValue)ler().then(manda,()=>{})});
+const tema=t=>{t==='roxo'?ht.dataset.tema='roxo':delete ht.dataset.tema};
+async function entra(p,raw){eu.k=await imp(raw);eu.p=p;try{sessionStorage.setItem(KS,JSON.stringify({id:p.id,k:b64(raw)}))}catch(e){}tema(p.tema);g('lg').innerHTML='';ht.classList.remove('fora');scrollTo(0,0);navigator.storage?.persist?.().catch(()=>{});abriu()}
+eu.sair=()=>{try{sessionStorage.removeItem(KS)}catch(e){}location.reload()};
+eu.confere=async s=>!!await abreK(perfis().find(p=>p.id===eu.p.id),s);
+eu.trocar=async(a,b)=>{const raw=await abreK(perfis().find(p=>p.id===eu.p.id),a);if(!raw)return false;const t=await tranca(b,raw);salvaP(perfis().map(p=>p.id===eu.p.id?{...p,...t}:p));return true};
+eu.cor=t=>{eu.p={...eu.p,tema:t};salvaP(perfis().map(p=>p.id===eu.p.id?{...p,tema:t}:p));tema(t)};
+eu.excluir=i=>{salvaP(perfis().filter(p=>p.id!==i));localStorage.removeItem(kd(i));eu.sair()};
+function escolhe(){tema();const L=perfis();if(!L.length)return cria();g('lg').innerHTML='<h1>Quem vai usar?</h1>'+L.map(p=>`<button class="pf ${p.tema==='roxo'?'roxo':''}" data-i="${es(p.id)}"><i>${es([...p.nome][0].toUpperCase())}</i><span>${es(p.nome)}</span></button>`).join('')+'<button class="lnk" id="nv">Criar outro perfil</button>';
+  g('lg').querySelectorAll('.pf').forEach(b=>b.onclick=()=>senha(perfis().find(p=>p.id===b.dataset.i)));g('nv').onclick=cria}
+function senha(p){tema(p.tema);g('lg').innerHTML=`<h1>${es('Olá, '+p.nome)}</h1><form id="fs"><input name="username" autocomplete="username" value="${es(p.nome)}" hidden><label>Senha<input id="ps" type="password" autocomplete="current-password"></label><p class="err" id="pe" role="alert"></p><button class="pri" id="pb">Entrar</button></form><button class="lnk" id="vt">Trocar de perfil</button><button class="lnk" id="es">Esqueci a senha</button>`;
+  g('ps').focus();g('vt').onclick=escolhe;g('es').onclick=()=>esqueci(p);
+  g('fs').onsubmit=async e=>{e.preventDefault();g('pb').disabled=true;g('pb').textContent='Entrando…';g('pe').textContent='';const raw=await abreK(p,g('ps').value);if(raw)return entra(p,raw);g('pb').disabled=false;g('pb').textContent='Entrar';g('pe').textContent='Senha incorreta.';g('ps').select()}}
+function esqueci(p){g('lg').innerHTML=`<h1>Esqueci a senha</h1><form id="fe"><p>Não dá para recuperar a senha nem os registros protegidos por ela. Você pode apagar o perfil, criar outro e restaurar a última cópia de segurança.</p><label>Para apagar, escreva o nome do perfil: ${es(p.nome)}<input id="en_" autocomplete="off"></label><p class="err" id="pe" role="alert"></p><button style="color:var(--red)">Apagar perfil e registros</button></form><button class="lnk" id="vt">Voltar</button>`;
+  g('vt').onclick=()=>senha(p);g('fe').onsubmit=e=>{e.preventDefault();if(g('en_').value.trim()!==p.nome)g('pe').textContent='O nome não confere.';else eu.excluir(p.id)}}
+function cria(){const L=perfis();g('lg').innerHTML=`<h1>Criar perfil</h1><form id="fc"><label>Nome<input id="cn" maxlength="30" autocomplete="username"></label><fieldset><legend>Cor do app</legend><label><input type="radio" name="tm" id="tv" value="verde" checked>Verde</label><label><input type="radio" name="tm" id="tr" value="roxo">Roxo</label></fieldset><label>Senha, com 8 caracteres ou mais<input id="c1" type="password" autocomplete="new-password"></label><label>Repita a senha<input id="c2" type="password" autocomplete="new-password"></label><p style="font-size:15px">Anote a senha: ela não pode ser recuperada. O perfil existe só neste navegador.</p><p class="err" id="pe" role="alert"></p><button class="pri" id="pb">Criar e entrar</button></form>${L.length?'<button class="lnk" id="vt">Voltar</button>':''}`;
+  if(L.length)g('vt').onclick=escolhe;g('tv').onchange=g('tr').onchange=e=>tema(e.target.value);
+  g('fc').onsubmit=async e=>{e.preventDefault();const n=g('cn').value.trim(),s=g('c1').value,er=m=>g('pe').textContent=m;if(!n)return er('Escreva um nome.');if(perfis().some(p=>p.nome.toLowerCase()===n.toLowerCase()))return er('Já existe um perfil com esse nome.');if(s.length<8)return er('A senha precisa de pelo menos 8 caracteres.');if(s!==g('c2').value)return er('As duas senhas não são iguais.');
+    g('pb').disabled=true;g('pb').textContent='Criando…';try{const raw=al(32),p={id:b64(al(9)).replace(/\W/g,'x'),nome:n,tema:g('tr').checked?'roxo':'verde',...await tranca(s,raw)};eu.p=p;eu.k=await imp(raw);
+      const v=localStorage.getItem(K);await escreve(v?JSON.parse(v):{});salvaP([...perfis(),p]);localStorage.removeItem(K);await entra(p,raw)}catch(x){eu.p=null;g('pb').disabled=false;g('pb').textContent='Criar e entrar';er('Não foi possível criar o perfil neste navegador.')}}}
 const baixa={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)}};
-window.claude={use:async n=>{if(n==='db'){try{localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t')}catch(e){return null}navigator.storage?.persist?.().catch(()=>{});return db}return n==='user'?{id:async()=>'local'}:n==='downloads'?baixa:null}};
-}
+window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'local'}:n==='downloads'?baixa:null};
+(async()=>{
+  try{if(!S)throw 0;localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t')}catch(e){g('lg').innerHTML='<h1>Navegador sem suporte</h1><p>Este navegador não permite guardar dados com segurança. Saia do modo anônimo ou use outro navegador.</p>';return}
+  try{const s=JSON.parse(sessionStorage.getItem(KS)||'null'),p=s&&perfis().find(x=>x.id===s.id);if(p)return await entra(p,de(s.k))}catch(e){}
+  escolhe()})();
+return eu})();
 </script>
 <script>
 {
@@ -150,7 +199,7 @@ function desenha(){
   $('hk').textContent=n0(con);
   $('hks').textContent=meta?`kcal consumidas. ${con<=meta?'Restam '+n0(meta-con):n0(con-meta)+' acima'} da meta de ${n0(meta)}.`:`kcal consumidas de ${n0(pl)} planejadas`;
   const tot=meta||pl,f=tot?Math.min(1,con/tot):0,C=2*Math.PI*70;
-  $('prato').innerHTML=`<svg viewBox="0 0 210 180" role="img" aria-label="${Math.round(f*100)}% ${meta?'da meta':'do planejado'}"><ellipse cx="108" cy="97" rx="82" ry="80" fill="#0a2b1c"/><circle cx="105" cy="90" r="80" fill="#f7faf0"/><circle cx="105" cy="90" r="70" fill="none" stroke="#dfe7d3" stroke-width="13"/><circle cx="105" cy="90" r="70" fill="none" stroke="${meta&&con>meta?'#e5432d':'#7fb02c'}" stroke-width="13" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 105 90)"/><circle cx="105" cy="90" r="52" fill="#fff" stroke="#e6ecdc"/><text x="105" y="101" text-anchor="middle" font-size="32" font-weight="800" fill="#12402b" font-family="Figtree,sans-serif">${Math.round(tot?con/tot*100:0)}%</text><g fill="none" stroke="#d5ec86" stroke-width="4" stroke-linecap="round"><path d="M4 45v22q0 9 6 9t6-9V45M10 45v92"/><path d="M200 137V45q-9 8-9 30v18h9"/></g></svg>`;
+  $('prato').innerHTML=`<svg viewBox="0 0 210 180" role="img" aria-label="${Math.round(f*100)}% ${meta?'da meta':'do planejado'}"><ellipse cx="108" cy="97" rx="82" ry="80" fill="var(--p1)"/><circle cx="105" cy="90" r="80" fill="var(--p6)"/><circle cx="105" cy="90" r="70" fill="none" stroke="var(--p2)" stroke-width="13"/><circle cx="105" cy="90" r="70" fill="none" stroke="${meta&&con>meta?'#e5432d':'var(--p3)'}" stroke-width="13" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 105 90)"/><circle cx="105" cy="90" r="52" fill="#fff" stroke="var(--p5)"/><text x="105" y="101" text-anchor="middle" font-size="32" font-weight="800" fill="var(--p4)" font-family="Figtree,sans-serif">${Math.round(tot?con/tot*100:0)}%</text><g fill="none" stroke="var(--lime)" stroke-width="4" stroke-linecap="round"><path d="M4 45v22q0 9 6 9t6-9V45M10 45v92"/><path d="M200 137V45q-9 8-9 30v18h9"/></g></svg>`;
   const s0=seg(sel);$('st').textContent=`${fd(s0,{day:'numeric',month:'short'})} a ${fd(mais(s0,6),{day:'numeric',month:'short'})}`;
   $('dias').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=mais(s0,i),k=soma(d);return `<button data-d="${d}" class="${d===hoje()?'hj':''}" aria-pressed="${d===sel}" aria-label="${fd(d,{weekday:'long',day:'numeric',month:'long'})}, ${n0(k)} kcal">${fd(d,{weekday:'short'}).slice(0,3)}<b>${dt(d).getDate()}</b><small>${k?n0(k):'–'}</small></button>`}).join('');
   $('modo').textContent=sem?'Ver um dia':'Ver semana inteira';$('cpd').hidden=sem||!pl;
@@ -299,6 +348,11 @@ const obs=new ResizeObserver(grafico);obs.observe($('graf'));desenha();
 
 
 $('bkp').onclick=()=>{if(!pronto)return;const u=URL.createObjectURL(new Blob([JSON.stringify({app:'cardapio-e-peso',v:1,docs:Object.fromEntries(docs)})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='cardapio-e-peso-'+hoje()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
+$('sair').onclick=()=>fila.then(conta.sair);$('tcor').onclick=()=>conta.cor(conta.p.tema==='roxo'?'verde':'roxo');
+const cs=(i,l,a)=>campo(i,l,'','type="password" autocomplete="'+a+'"');
+const ocupa=async f=>{$('okb').disabled=true;try{return await f()}finally{$('okb').disabled=false}};
+$('tsen').onclick=()=>abre('Trocar senha',cs('s1','Senha atual','current-password')+cs('s2','Nova senha','new-password')+cs('s3','Repita a nova senha','new-password'),()=>{const a=val('s1'),b=val('s2');if(b.length<8)return 'A nova senha precisa de pelo menos 8 caracteres.';if(b!==val('s3'))return 'As duas senhas novas não são iguais.';ocupa(()=>conta.trocar(a,b)).then(ok=>{if(ok){$('dlg').close();toast('Senha trocada.')}else $('err').textContent='A senha atual não confere.'});return ' '});
+$('exc').onclick=()=>abre('Excluir perfil','<p>Isso apaga deste aparelho todos os registros deste perfil e não pode ser desfeito. Se quiser guardá-los, cancele e baixe uma cópia antes.</p>'+cs('s1','Sua senha','current-password'),()=>{ocupa(()=>conta.confere(val('s1'))).then(ok=>{if(ok)conta.excluir(conta.p.id);else $('err').textContent='A senha não confere.'});return ' '},null,'Excluir');
 $('rst').onclick=()=>$('arq').click();
 const nu=x=>x==null||(typeof x==='number'&&isFinite(x)&&x>=0),tx=x=>x==null||typeof x==='string',da=x=>x==null||/^\d{4}-\d\d-\d\d$/.test(x),ar=Array.isArray;
 const vale=(k,x)=>x&&typeof x==='object'&&({
@@ -312,6 +366,7 @@ $('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   abre('Restaurar cópia',`<p>A cópia tem ${n0(L.length)} registros. Os que já existem neste aparelho com a mesma data serão trocados pelos da cópia. Os demais continuam.</p>`,()=>{L.forEach(([k,x])=>grava(k,x));toast('Cópia restaurada.')},null,'Restaurar')};
 const av=m=>{$('aviso').hidden=!m;$('aviso').firstElementChild.textContent=m||''};
 (async()=>{
+  await conta.pronta;$('quem').textContent=conta.p.nome;
   const t=setTimeout(()=>av('Está demorando para carregar. Verifique a conexão e aguarde; nada do que você salvou foi perdido.'),10000);
   try{
     const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();

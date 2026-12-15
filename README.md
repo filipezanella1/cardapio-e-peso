@@ -8,7 +8,7 @@ App de página única para planejar o cardápio da semana, contar calorias, guar
 
 ## Dados
 
-Os registros ficam no `localStorage` do navegador de quem usa. Nada é enviado a servidor e não há registros neste repositório. Em **Progresso > Cópia de segurança** dá para baixar e restaurar um arquivo JSON.
+Cada pessoa cria seu perfil, com nome, senha e cor (verde ou roxo). Os registros ficam no `localStorage` do navegador, cifrados com AES-GCM por uma chave protegida pela senha (PBKDF2). Não há servidor nem recuperação de senha. Nada é enviado a servidor e não há registros neste repositório. Em **Progresso > Cópia de segurança** dá para baixar e restaurar um arquivo JSON, que não é cifrado.
 
 ## Uso
 
