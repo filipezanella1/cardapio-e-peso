@@ -3,7 +3,7 @@
 App de página única para planejar o cardápio da semana, contar calorias, guardar receitas, montar a lista de compras e acompanhar o peso.
 
 - **Cardápio:** seis refeições por dia, caixinha para marcar o que foi comido, cópia de dias e semanas.
-- **Receitas e lista de compras:** cadastro com ingredientes e modo de preparo; a lista soma o que falta na semana.
+- **Receitas e lista de compras:** 75 receitas prontas (`receitas.js`), 5 para cada uma de 15 proteínas, com busca por nome ou ingrediente; cadastro com ingredientes e modo de preparo; a lista soma o que falta na semana.
 - **Progresso:** peso, calorias por dia, doses registradas e comparação desde o início da dieta e do tratamento.
 
 ## Dados
